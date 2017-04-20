@@ -1,8 +1,8 @@
-#Overview#
+# Overview
 
 The MATscope library is a MATLAB libray to control microscope image acquisition and data management. 
 
-#Setting up the first time#
+# Setting up the first time
 
 * [[Setup]]
     * [ScopeStartup.m configuration](ScopeStartupFile)
