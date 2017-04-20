@@ -11,7 +11,7 @@ Setting up the MATscope library on a microscope for the first time? Instructions
 ### Starting up MATscope
 
 After [setting up](Setup) MATscope to run on your microscope you will need to initialize an instance of the "Scope" class. 
-First, make sure the MATscope library is [https://www.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html on the MATLAB search path]. 
+First, make sure the MATscope library is [on the MATLAB search path](https://www.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html). 
 
 * Initialize an instance of the "Scope". e.g. ``` Scp = Scope; ``` 
 
