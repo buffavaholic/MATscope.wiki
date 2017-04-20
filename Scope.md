@@ -143,6 +143,14 @@ Nearly all of these properties are either populated upon startup or modified by 
     * *str* - 		
 * TimeStamp
     * *cell array* - n x 2 array recording all actions performed in MATscope with the first column being descriptors and the second column being timestamps.	
+
+###Pause###
+
+* Pause
+    * *boolean* - flag to identify if the acquisition has been paused. Not sure if this has been used at all (not used in queued acquisition)
+	    * Default: false
+
+###Autofocus###		
 	
 ##Methods##
 

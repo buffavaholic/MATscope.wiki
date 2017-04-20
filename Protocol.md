@@ -16,6 +16,8 @@ The protocol example as written assumes the scope was initialized using the vari
 
 Here the username, project and dataset will be defined.
 
+**basePath**: Path of the hard drive that the user's folder is stored on, e.g. 'D:\' or 'E:\'.
+
 **Username**: Name reference for each user, e.g. 'jDoe' for Jane Doe. 
 
 **Project**: Name of the project that this imaging dataset is a part of, e.g. 'Neural_cAMP' for a study of cAMP signaling in neurons.
@@ -25,6 +27,7 @@ Here the username, project and dataset will be defined.
 ```
 #!MATLAB
 %% User Data
+Scp.basePath = 'D:\'; % The base hard drive the user's images are on for this computer
 Scp.Username = 'jDoe'; % your username!
 Scp.Project = 'Neural_cAMP'; % the project this dataset correspond to
 Scp.Dataset = 'Dendrite_ICUE_170110';  % the name of this specific image dataset - i.e. this experiment.
@@ -161,6 +164,9 @@ When using this method, the 'Stage Position List...' will open and you can use p
 If you would like to specify the position names and how they are grouped together, before running this method you can open the micro-manager stage position dialog box in 'Tools>Stage Position List...' from the GUI.
 Then when in that dialog box you can save the stage positions and then when you run 'createPositionFromMM' you can specify the labels of the positions and how the positions are grouped as inputs to the 'createPositionFromMM'.
 
+##Initalize Acquisition##
+
+Once the [user data](#markdown-header-user-data), [acqusition data](#markdown-header-acqusition-data), [timepoints](#markdown-header-imaging-timepoints), [chamber](#markdown-header-define-imaging-chamber),and [positions](#markdown-header-define-imaging-positions) defined, we must initalize the acqusition.
 
 ##Start Acquisition##
 

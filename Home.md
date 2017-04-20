@@ -2,14 +2,16 @@
 
 The MATscope library is a MATLAB libray to control microscope image acquisition and data management. 
 
-## Setting up the first time
+## Setting up a Microscope
 
-* [[Setup]]
-    * [ScopeStartup.m configuration](ScopeStartupFile)
+Setting up the MATscope library on a microscope for the first time? Instructions on how to set your microscope and MATLAB up to use the MATscope library can be found here - [[Setup]].
 	
 ## Using MATscope
 
 ### Starting up MATscope
+
+After [setting up](Setup) MATscope to run on your microscope you will need to initialize an instance of the "Scope" class. 
+First, make sure the MATscope library is [https://www.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html on the MATLAB search path]. 
 
 * Initialize an instance of the "Scope". e.g. ``` Scp = Scope; ``` 
 
@@ -17,7 +19,7 @@ The MATscope library is a MATLAB libray to control microscope image acquisition 
 
 * [Protocol Definition](Protocol)
 
-### Analyzing Images
+## Image Analysis
 
 * Segmenting Images (to do)
 * Results structure (to do)
