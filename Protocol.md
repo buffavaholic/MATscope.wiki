@@ -1,9 +1,9 @@
-#Multi-dimensional Imaging Protocol#
+# Multi-dimensional Imaging Protocol
 
 Here we will overview the components and capabilities of defining and running a multi-dimensional imaging protocol. 
 The protocol example as written assumes the scope was initialized using the variable name Scp:  ``` Scp = Scope; ```.
 
-##Contents##
+## Contents
 
 * [User data](#markdown-header-user-data)
 * [Acqusition Data](#markdown-header-acqusition-data)
@@ -12,7 +12,7 @@ The protocol example as written assumes the scope was initialized using the vari
 * [Define Imaging Positions](#markdown-header-define-imaging-positions)
 * [Start Acquisition](#markdown-header-start-acquisition)
 
-##User data##
+## User data
 
 Here the username, project and dataset will be defined.
 
@@ -37,7 +37,7 @@ Scp.Dataset = 'Dendrite_ICUE_170110';  % the name of this specific image dataset
 Inside the base path folder each user will have a folder, within that folder will be folders for each project and each project will have a folder for each dataset. 
 **Note**: Whenever the 'Dataset' parameter is set for the 'Scope' variable, all other variables besides 'Scp' will be cleared in the MATLAB workspace. 
 
-##Acqusition Data##
+## Acqusition Data
 
 The [[AcquisitionData]] Class contains the information defining the conditions under which the images in a acquisition are acquired. 
 First, an instance of the [AcquisitionData] Class is created.
@@ -69,7 +69,7 @@ AcqData(3).Exposure=400;
 
 See [[AcquisitionData]] for additional image acquisition parameters (e.g. fluorophore, target, etc.) that can be annotated within the AcqusitionData class. 
 
-##Imaging Timepoints##
+## Imaging Timepoints
 
 1. Initalize a [[Timepoints]] class within the Scope class in the following variable - ```Scp.Tpnts = Timepoints;```.
 2. Use the ```createEqualSpacingTimelapse(Tpnts,N,dt);``` function to specify the number of timepoints ```N``` and the time interval between images ```dT``` (default is in seconds). Save as the ```Scp.Tpnts```. For example, the following will create 4 time points that are 30 s appart:
@@ -82,7 +82,7 @@ Scp.Tpnts = createEqualSpacingTimelapse(Scp.Tpnts,4,30);
 
 See [[Timepoints]] for additional optional variables, such as changing the time spacing units. 
 
-##Define Imaging Chamber##
+## Define Imaging Chamber
 
 The type of imaging dish used in given protocol must be defined using the [[Chamber]] class variable that is already initialized upon startup of Scope. 
 The default imaging chamber can be set in the [ScopeStartup.m](ScopeStartupFile) file. 
@@ -100,11 +100,11 @@ Scp.Chamber.x0y0 = [50055      -29678];
 Scp.Chamber.directionXY = [-1 1];
 ```
 
-##Define Imaging Positions##
+## Define Imaging Positions
 
 The MATscope library is able to take images from multiple positions within a dish or in different wells if the microscope is fitted with an automated stage. 
 
-###Single location###
+### Single location
 
 To take images from a fixed location without moving you can use the "Microfluidics Wounding Device Ver 3.0" and just specify the chamber x0y0 as the current XY position.
 ```
@@ -121,7 +121,7 @@ Then just run the "createPositions" Scope method without any inputs.
 Scp.createPositions();
 ```
 
-###Multiple wells###
+### Multiple wells
 
 The MATscope library can also acquire images from multiple wells, from either the center of the well or in a grid in the center of the well.
 To use this make sure your multi-well imaging chamber is [defined](#markdown-header-define-imaging-chamber).
@@ -148,7 +148,7 @@ Scp.createPositions([],'msk',msk,'sitesperwell',[2 2],'optimize',true); %Create 
 
 Additional optional inputs for createPositions can be found at [[Scope]].
 
-###Using Micro-manager's position list###
+### Using Micro-manager's position list
 
 Finally, the user can select and save multiple positions from within a well or plate using micro-managers built in position list GUI. 
 To use these positions from within the MATscope you can use the 'createPositionFromMM' method instead. 
@@ -164,16 +164,16 @@ When using this method, the 'Stage Position List...' will open and you can use p
 If you would like to specify the position names and how they are grouped together, before running this method you can open the micro-manager stage position dialog box in 'Tools>Stage Position List...' from the GUI.
 Then when in that dialog box you can save the stage positions and then when you run 'createPositionFromMM' you can specify the labels of the positions and how the positions are grouped as inputs to the 'createPositionFromMM'.
 
-##Initalize Acquisition##
+## Initalize Acquisition
 
 Once the [user data](#markdown-header-user-data), [acqusition data](#markdown-header-acqusition-data), [timepoints](#markdown-header-imaging-timepoints), [chamber](#markdown-header-define-imaging-chamber),and [positions](#markdown-header-define-imaging-positions) defined, we must initalize the acqusition.
 
-##Start Acquisition##
+## Start Acquisition
 
 With the [user data](#markdown-header-user-data), [acqusition data](#markdown-header-acqusition-data), [timepoints](#markdown-header-imaging-timepoints), [chamber](#markdown-header-define-imaging-chamber),and [positions](#markdown-header-define-imaging-positions) defined we can now start the acqusition. 
 Details for starting an acquisition can be found at the next page: 
 
 **Next Step**: [Start Acquisition](StartAcquisition)
 
-###Links###
+### Links
 [[Home]]
