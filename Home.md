@@ -2,38 +2,39 @@
 
 The MATscope library is a MATLAB libray to control microscope image acquisition and data management. 
 
-# Setting up the first time
+## Setting up the first time
 
 * [[Setup]]
     * [ScopeStartup.m configuration](ScopeStartupFile)
 	
-#Using MATscope#
+## Using MATscope
 
-##Starting up MATscope##
+### Starting up MATscope
 
 * Initialize an instance of the "Scope". e.g. ``` Scp = Scope; ``` 
 
-##Using MATscope##
+### Using MATscope
 
 * [Protocol Definition](Protocol)
 
-##Analyzing Images##
+### Analyzing Images
 
 * Segmenting Images (to do)
 * Results structure (to do)
 * Experiments structure (to do)
 
-#For developers#
+## For developers
 
 For users interested in further developing the MATscope library or integrating other MATLAB routines with the MATscope library the class details can be found in the [Developer Details](DeveloperDetails) section.
 
 
-###To do list###
+## To do list
+
 * Write ScopeStartupFile documentation
 * Make a createPositions option to just use the current location. 
 * Need to test gridded imaging positions for Scp.createPositions
 
-###Outstanding Questions###
+## Outstanding Questions
 * Make Timepoints automatically initialized within scope?
 * Is it necessary to have to save the "createEqualSpacingTimelapse" as the Scp.Tpnts?
 * Are both the Chamber class and the Plate subclass necessary?
