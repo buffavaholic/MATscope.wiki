@@ -25,7 +25,6 @@ Here the username, project and dataset will be defined.
 **Dataset**: Name of this specific dataset/experiment, e.g. 'Dendrite_ICUE_170110' for imaging ICUE targeted to dendrites on 1/10/17.
 
 ```
-#!MATLAB
 %% User Data
 Scp.basePath = 'D:\'; % The base hard drive the user's images are on for this computer
 Scp.Username = 'jDoe'; % your username!
@@ -75,7 +74,6 @@ See [[AcquisitionData]] for additional image acquisition parameters (e.g. fluoro
 2. Use the ```createEqualSpacingTimelapse(Tpnts,N,dt);``` function to specify the number of timepoints ```N``` and the time interval between images ```dT``` (default is in seconds). Save as the ```Scp.Tpnts```. For example, the following will create 4 time points that are 30 s appart:
 
 ```
-#!MATLAB
 Scp.Tpnts = Timepoints;
 Scp.Tpnts = createEqualSpacingTimelapse(Scp.Tpnts,4,30);
 ```
@@ -89,13 +87,11 @@ The default imaging chamber can be set in the [ScopeStartup.m](ScopeStartupFile)
 
 The type of chamber used can be defined by setting the Scp.Chamber variable to a [[Plate]] class with a given plate type as a string. For example: 
 ```
-#!MATLAB
 Scp.Chamber = Plate('Costar24 (3526)');
 ```
 
-Then the origin of the A1 well and the directionXY (*what is this for?*) needs to be set.
+Then the origin of the A1 well and the directionXY, which specifies what direction the plate moves relative to the stage units, needs to be set.
 ```
-#!MATLAB
 Scp.Chamber.x0y0 = [50055      -29678];
 Scp.Chamber.directionXY = [-1 1];
 ```
@@ -108,7 +104,6 @@ The MATscope library is able to take images from multiple positions within a dis
 
 To take images from a fixed location without moving you can use the "Microfluidics Wounding Device Ver 3.0" and just specify the chamber x0y0 as the current XY position.
 ```
-#!MATLAB
 Scp.Chamber = Plate('Microfluidics Wounding Device Ver 3.0');
 Scp.Chamber.x0y0 = Scp.XY;
 Scp.Chamber.directionXY = [-1 1];
@@ -117,7 +112,6 @@ Scp.Chamber.directionXY = [-1 1];
 Then just run the "createPositions" Scope method without any inputs. 
 
 ```
-#!MATLAB
 Scp.createPositions();
 ```
 
@@ -130,7 +124,6 @@ Some of the more important optional inputs are to specify which wells to image u
 
 For example, to image just wells B3, C3 and D3 of a Costar 24 well plate, using a 2x2 grid in the center of the wells, and optimizing the order we could use the following code.
 ```
-#!MATLAB
 %% Set chambers
 Scp.Chamber = Plate('Costar24 (3526)');
 Scp.Chamber.x0y0 = [50055      -29678];
@@ -153,9 +146,7 @@ Additional optional inputs for createPositions can be found at [[Scope]].
 Finally, the user can select and save multiple positions from within a well or plate using micro-managers built in position list GUI. 
 To use these positions from within the MATscope you can use the 'createPositionFromMM' method instead. 
 
-```
-#!MATLAB
-
+```MATLAB
 Scp.createPositionFromMM();
 ```
 
