@@ -42,10 +42,10 @@ For users interested in further developing the MATscope library or integrating o
 
 ## To do list
 
-* Write ScopeStartupFile documentation
-* Make a createPositions option to just use the current location. 
-* Need to test gridded imaging positions for Scp.createPositions
-* Create "Running Protocol" wiki page.
+- [ ] Write ScopeStartupFile documentation
+- [ ] Make a createPositions option to just use the current location. 
+- [ ] Need to test gridded imaging positions for Scp.createPositions
+- [ ] Create "Running Protocol" wiki page.
 
 ## Outstanding Questions
 * Make Timepoints automatically initialized within scope?
