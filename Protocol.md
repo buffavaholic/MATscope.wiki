@@ -24,7 +24,7 @@ Here the username, project and dataset will be defined.
 
 **Dataset**: Name of this specific dataset/experiment, e.g. 'Dendrite_ICUE_170110' for imaging ICUE targeted to dendrites on 1/10/17.
 
-```
+```Matlab
 %% User Data
 Scp.basePath = 'D:\'; % The base hard drive the user's images are on for this computer
 Scp.Username = 'jDoe'; % your username!
@@ -40,8 +40,7 @@ Inside the base path folder each user will have a folder, within that folder wil
 
 The [[AcquisitionData]] Class contains the information defining the conditions under which the images in a acquisition are acquired. 
 First, an instance of the [AcquisitionData] Class is created.
-```
-#!MATLAB
+```Matlab
 %% Acquisition Data
 AcqData = AcquisitionData; % Initalize new instance of AcquisitionData class
 ```
@@ -52,8 +51,7 @@ Other optional parameters can be defined in the same way. In the example below, 
 2. DAPI channel for 200 ms
 3. Cy5 channel for 400 ms
 
-```
-#!MATLAB
+```Matlab
 AcqData(1).Channel='Rhodamine';
 AcqData(1).Exposure=300;
  
@@ -73,7 +71,7 @@ See [[AcquisitionData]] for additional image acquisition parameters (e.g. fluoro
 1. Initalize a [[Timepoints]] class within the Scope class in the following variable - ```Scp.Tpnts = Timepoints;```.
 2. Use the ```createEqualSpacingTimelapse(Tpnts,N,dt);``` function to specify the number of timepoints ```N``` and the time interval between images ```dT``` (default is in seconds). Save as the ```Scp.Tpnts```. For example, the following will create 4 time points that are 30 s appart:
 
-```
+```Matlab
 Scp.Tpnts = Timepoints;
 Scp.Tpnts = createEqualSpacingTimelapse(Scp.Tpnts,4,30);
 ```
@@ -86,12 +84,12 @@ The type of imaging dish used in given protocol must be defined using the [[Cham
 The default imaging chamber can be set in the [ScopeStartup.m](ScopeStartupFile) file. 
 
 The type of chamber used can be defined by setting the Scp.Chamber variable to a [[Plate]] class with a given plate type as a string. For example: 
-```
+```Matlab
 Scp.Chamber = Plate('Costar24 (3526)');
 ```
 
 Then the origin of the A1 well and the directionXY, which specifies what direction the plate moves relative to the stage units, needs to be set.
-```
+```Matlab
 Scp.Chamber.x0y0 = [50055      -29678];
 Scp.Chamber.directionXY = [-1 1];
 ```
@@ -103,7 +101,7 @@ The MATscope library is able to take images from multiple positions within a dis
 ### Single location
 
 To take images from a fixed location without moving you can use the "Microfluidics Wounding Device Ver 3.0" and just specify the chamber x0y0 as the current XY position.
-```
+```Matlab
 Scp.Chamber = Plate('Microfluidics Wounding Device Ver 3.0');
 Scp.Chamber.x0y0 = Scp.XY;
 Scp.Chamber.directionXY = [-1 1];
@@ -111,7 +109,7 @@ Scp.Chamber.directionXY = [-1 1];
 
 Then just run the "createPositions" Scope method without any inputs. 
 
-```
+```Matlab
 Scp.createPositions();
 ```
 
@@ -123,7 +121,7 @@ Then, run the "createPositions" Scope method without any inputs for taking an im
 Some of the more important optional inputs are to specify which wells to image using a binary mask, "msk", grid size per well, "sitesperwell", or to optimize the order in which the wells are acuired, "optimize". 
 
 For example, to image just wells B3, C3 and D3 of a Costar 24 well plate, using a 2x2 grid in the center of the wells, and optimizing the order we could use the following code.
-```
+```Matlab
 %% Set chambers
 Scp.Chamber = Plate('Costar24 (3526)');
 Scp.Chamber.x0y0 = [50055      -29678];
@@ -146,11 +144,11 @@ Additional optional inputs for createPositions can be found at [[Scope]].
 Finally, the user can select and save multiple positions from within a well or plate using micro-managers built in position list GUI. 
 To use these positions from within the MATscope you can use the 'createPositionFromMM' method instead. 
 
-```MATLAB
+```Matlab
 Scp.createPositionFromMM();
 ```
 
-When using this method, the 'Stage Position List...' will open and you can use positions that were already specified or specify the points then and then **close the window to continue**. 
+When using this method, the 'Stage Position List...' will open and you can use positions that were already specified or specify the points then and then **close the MATLAB dialogue window to continue**. 
 
 If you would like to specify the position names and how they are grouped together, before running this method you can open the micro-manager stage position dialog box in 'Tools>Stage Position List...' from the GUI.
 Then when in that dialog box you can save the stage positions and then when you run 'createPositionFromMM' you can specify the labels of the positions and how the positions are grouped as inputs to the 'createPositionFromMM'.
