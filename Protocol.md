@@ -5,12 +5,12 @@ The protocol example as written assumes the scope was initialized using the vari
 
 ## Contents
 
-* [User data](#markdown-header-user-data)
-* [Acqusition Data](#markdown-header-acqusition-data)
-* [Imaging Timepoints](#markdown-header-imaging-timepoints)
-* [Define Imaging Chamber](#markdown-header-define-imaging-chamber)
-* [Define Imaging Positions](#markdown-header-define-imaging-positions)
-* [Start Acquisition](#markdown-header-start-acquisition)
+* [User data](#user-data)
+* [Acqusition Data](#acqusition-data)
+* [Imaging Timepoints](#imaging-timepoints)
+* [Define Imaging Chamber](#imaging-chamber)
+* [Define Imaging Positions](#define-imaging-positions)
+* [Start Acquisition](#start-acquisition)
 
 ## User data
 

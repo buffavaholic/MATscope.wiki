@@ -16,8 +16,8 @@ After [setting up](Setup) MATscope to run on your microscope you will need to in
 1. Initalize an instance of your scope with the variable "Scp" in the command line. Since more likely than not you will have to make a Scope subclass for your specific lab and microscope, you will use your scope subclass function name to initialize Micro-manager. If not you would just call the "Scope" superclass.
 	* e.g. ``` Scp = Scope; ``` or ``` Scp = ZhangScope1; ```
 1. When you initialize the instance of your scope, Micro-manager will pop up and ask you for the configuration.
-1. After selecting the correct configuration the Micro-manager GUI should come up and a MATLAB dialogue box will ask you to click ok once the Micro-manager GUI has fully loaded.
-1. Click "OK" after the Micro-manager GUI has fully loaded.
+1. After selecting the correct configuration the Micro-manager GUI should come up.
+1. If you have set MIJI (ImageJ) to also be opened in the ScopeStartup.m then ImageJ will be opened after the Micro-manager GUI is opened.
 
 ### Using MATscope
 
