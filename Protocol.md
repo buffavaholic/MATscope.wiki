@@ -10,7 +10,7 @@ The protocol example as written assumes the scope was initialized using the vari
 * [Imaging Timepoints](#imaging-timepoints)
 * [Define Imaging Chamber](#imaging-chamber)
 * [Define Imaging Positions](#define-imaging-positions)
-* [Start Acquisition](#start-acquisition)
+* [Initalize and Start Acquisition](#initalize-and-start-acquisition)
 
 ## User data
 
@@ -107,16 +107,16 @@ Scp.Chamber.x0y0 = Scp.XY;
 Scp.Chamber.directionXY = [-1 1];
 ```
 
-Then just run the "createPositions" Scope method without any inputs. 
+Then just run the "useCurrentPosition" Scope method without any inputs. 
 
 ```Matlab
-Scp.createPositions();
+Scp.useCurrentPosition();
 ```
 
 ### Multiple wells
 
 The MATscope library can also acquire images from multiple wells, from either the center of the well or in a grid in the center of the well.
-To use this make sure your multi-well imaging chamber is [defined](#markdown-header-define-imaging-chamber).
+To use this make sure your multi-well imaging chamber is [defined](#define-imaging-chamber).
 Then, run the "createPositions" Scope method without any inputs for taking an image from every well in the center of the well. Optional inputs can be used to change which wells are imaged and how each well is imaged. 
 Some of the more important optional inputs are to specify which wells to image using a binary mask, "msk", grid size per well, "sitesperwell", or to optimize the order in which the wells are acuired, "optimize". 
 
@@ -153,9 +153,9 @@ When using this method, the 'Stage Position List...' will open and you can use p
 If you would like to specify the position names and how they are grouped together, before running this method you can open the micro-manager stage position dialog box in 'Tools>Stage Position List...' from the GUI.
 Then when in that dialog box you can save the stage positions and then when you run 'createPositionFromMM' you can specify the labels of the positions and how the positions are grouped as inputs to the 'createPositionFromMM'.
 
-## Initalize Acquisition
+## Initalize and Start Acquisition
 
-Once the [user data](#markdown-header-user-data), [acqusition data](#markdown-header-acqusition-data), [timepoints](#markdown-header-imaging-timepoints), [chamber](#markdown-header-define-imaging-chamber),and [positions](#markdown-header-define-imaging-positions) defined, we must initalize the acqusition.
+Once the [user data](#user-data), [acqusition data](#acqusition-data), [timepoints](#imaging-timepoints), [chamber](#define-imaging-chamber),and [positions](#imaging-positions) defined, we must initalize the acqusition.
 
 ## Start Acquisition
 
